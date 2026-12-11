@@ -6,94 +6,129 @@
   <title>Platform V — Квест «Отечественные ОС»</title>
   <style>
     :root {
-      --green: #21A038;
-      --dark: #1F2A24;
-      --light: #F4F7F5;
-      --gray: #6B7A72;
+      --accent: #21A038;
+      --accent-hover: #1a7d2c;
+      --bg: #121417;         /* Глубокий тёмно-серый фон */
+      --card-bg: #1e2126;    /* Фон карточек */
+      --text-main: #e2e8f0;  /* Светлый текст */
+      --text-muted: #94a3b8; /* Приглушенный текст */
+      --border: #2d333b;     /* Границы */
     }
+    
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    
     body {
-      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
-      background: var(--light);
-      color: var(--dark);
+      font-family: 'Inter', 'Segoe UI', Roboto, sans-serif; /* Современный шрифт */
+      background: var(--bg);
+      color: var(--text-main);
       line-height: 1.6;
     }
+
     header {
-      background: var(--green);
-      color: #fff;
-      padding: 48px 24px;
+      background: linear-gradient(135deg, #102a18 0%, #121417 100%);
+      padding: 64px 24px;
       text-align: center;
+      border-bottom: 1px solid var(--border);
     }
-    header h1 { font-size: 2.2rem; margin-bottom: 8px; }
-    header p { font-size: 1.1rem; opacity: 0.95; }
-    .hashtags { margin-top: 12px; font-size: 0.9rem; opacity: 0.85; }
+    header h1 { 
+      font-size: 2.5rem; 
+      margin-bottom: 12px; 
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    header p { 
+      font-size: 1.1rem; 
+      color: var(--accent); 
+      font-weight: 500;
+    }
+    .hashtags { 
+      margin-top: 16px; 
+      font-size: 0.9rem; 
+      color: var(--text-muted);
+      display: inline-block;
+      background: rgba(33, 160, 56, 0.1);
+      padding: 6px 16px;
+      border-radius: 20px;
+      border: 1px solid rgba(33, 160, 56, 0.2);
+    }
+
     nav {
-      background: var(--dark);
+      background: rgba(30, 33, 38, 0.95);
+      backdrop-filter: blur(10px);
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
       gap: 8px;
-      padding: 12px;
+      padding: 16px;
       position: sticky;
       top: 0;
       z-index: 10;
+      border-bottom: 1px solid var(--border);
     }
     nav a {
-      color: #fff;
+      color: var(--text-main);
       text-decoration: none;
       padding: 8px 16px;
-      border-radius: 6px;
+      border-radius: 8px;
       font-size: 0.95rem;
-      transition: background 0.2s;
+      transition: all 0.2s;
+      font-weight: 500;
     }
-    nav a:hover { background: var(--green); }
-    main { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+    nav a:hover { 
+      background: var(--accent); 
+      color: #fff;
+    }
+
+    main { max-width: 1100px; margin: 0 auto; padding: 40px 24px; }
+
     section {
-      background: #fff;
-      border-radius: 12px;
+      background: var(--card-bg);
+      border-radius: 16px;
       padding: 32px;
       margin-bottom: 32px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
     }
+
     section h2 {
-      color: var(--green);
+      color: #fff;
       font-size: 1.6rem;
       margin-bottom: 16px;
-      border-bottom: 2px solid var(--light);
-      padding-bottom: 8px;
+      display: flex;
+      align-items: center;
     }
-    section p { margin-bottom: 12px; color: var(--dark); }
+    section h2::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 24px;
+      background: var(--accent);
+      margin-right: 12px;
+      border-radius: 4px;
+    }
+
+    section p { margin-bottom: 16px; color: var(--text-muted); }
+
     .embed {
       position: relative;
       width: 100%;
-      padding-top: 56.25%; /* 16:9 */
-      background: var(--light);
-      border-radius: 8px;
+      border-radius: 12px;
       overflow: hidden;
+      background: #000;
       margin-top: 16px;
+      border: 1px solid var(--border);
     }
+    
     .embed iframe {
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
+      display: block;
+      width: 100%;
       border: 0;
     }
-    .placeholder {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 200px;
-      background: var(--light);
-      border: 2px dashed var(--gray);
-      border-radius: 8px;
-      color: var(--gray);
-      margin-top: 16px;
-      text-align: center;
-      padding: 16px;
-    }
+
     .btn {
       display: inline-block;
-      background: var(--green);
+      background: var(--accent);
       color: #fff;
       padding: 12px 24px;
       border-radius: 8px;
@@ -101,19 +136,29 @@
       font-weight: 600;
       margin-top: 16px;
       margin-right: 12px;
-      transition: background 0.2s;
+      transition: all 0.2s;
+      border: 1px solid transparent;
     }
-    .btn:hover { background: #1a7d2c; }
+    .btn:hover { 
+      background: var(--accent-hover); 
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(33, 160, 56, 0.3);
+    }
+
     footer {
-      background: var(--dark);
-      color: #ccc;
+      background: #0d0f11;
+      color: var(--text-muted);
       text-align: center;
-      padding: 24px;
+      padding: 32px;
       font-size: 0.9rem;
+      border-top: 1px solid var(--border);
     }
+
     @media (max-width: 600px) {
-      header h1 { font-size: 1.5rem; }
+      header h1 { font-size: 1.8rem; }
       section { padding: 20px; }
+      nav { gap: 4px; padding: 12px; }
+      nav a { padding: 6px 10px; font-size: 0.85rem; }
     }
   </style>
 </head>
@@ -142,63 +187,70 @@
       <p>Продукты Platform V зарегистрированы в реестре российского ПО, обеспечивают импортонезависимость, надёжность (доступность 99,99%) и безопасность на всех уровнях ИТ-инфраструктуры.</p>
     </section>
 
-<section id="presentation">
-  <h2>Презентация (Web-альбом)</h2>
-  <p>Мультимедиа-презентация о Platform V: история, архитектура, преимущества и применение.</p>
-  
-  <!-- Убрали rm=minimal, чтобы вернуть управление. Изменили высоту для 4:3 -->
-  <div class="embed" style="padding-top: 0; height: auto; background: transparent;">
-    <iframe 
-      src="https://docs.google.com/presentation/d/e/2PACX-1vTa51Fnc3MOUdA9xu1NPIWQJUC5BgzL1R_olk8knneQapAZpq-jvYiNo3Ir6xUM0AEFJssatAQnLCTO/embed?start=false&loop=false&delayms=3000" 
-      frameborder="0" 
-      width="100%" 
-      height="620" 
-      allowfullscreen="true" 
-      mozallowfullscreen="true" 
-      webkitallowfullscreen="true"
-      style="position: relative; height: 620px;">
-    </iframe>
-  </div>
-  
-  <p style="margin-top: 16px;">
-    <a href="https://docs.google.com/presentation/d/e/2PACX-1vTa51Fnc3MOUdA9xu1NPIWQJUC5BgzL1R_olk8knneQapAZpq-jvYiNo3Ir6xUM0AEFJssatAQnLCTO/pub?start=false&loop=false&delayms=3000" class="btn" target="_blank">Открыть презентацию в новой вкладке</a>
-  </p>
-</section>
+    <section id="presentation">
+      <h2>Презентация (Web-альбом)</h2>
+      <p>Мультимедиа-презентация о Platform V: история, архитектура, преимущества и применение.</p>
+      
+      <div class="embed" style="height: 620px;">
+        <iframe 
+          src="https://docs.google.com/presentation/d/e/2PACX-1vTa51Fnc3MOUdA9xu1NPIWQJUC5BgzL1R_olk8knneQapAZpq-jvYiNo3Ir6xUM0AEFJssatAQnLCTO/embed?start=false&loop=false&delayms=3000" 
+          height="620" 
+          allowfullscreen="true" 
+          mozallowfullscreen="true" 
+          webkitallowfullscreen="true">
+        </iframe>
+      </div>
+      
+      <p>
+        <a href="https://docs.google.com/presentation/d/e/2PACX-1vTa51Fnc3MOUdA9xu1NPIWQJUC5BgzL1R_olk8knneQapAZpq-jvYiNo3Ir6xUM0AEFJssatAQnLCTO/pub?start=false&loop=false&delayms=3000" class="btn" target="_blank">Открыть презентацию в новой вкладке</a>
+      </p>
+    </section>
 
     <section id="timeline">
-  <h2>Лента времени</h2>
-  <p>История развития Platform V и ключевые события.</p>
-  
-  <!-- Увеличенная высота (750) и ширина (100%) -->
-  <div class="embed" style="padding-top: 0; height: 750px;">
-    <iframe 
-      src="https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?source=v2%3A2PACX-1vTIKWNazB1MR7jZBry1p28hiSPmEkV4BMdkij7BKmLrT78CWKWn2m7H-yXgvwoDNw&font=Default&lang=ru&initial_zoom=2&width=100%25&height=750" 
-      width="100%" 
-      height="750" 
-      frameborder="0" 
-      allowfullscreen>
-    </iframe>
-  </div>
-<section id="audioguide">
-  <h2>Аудиогид</h2>
-  <p>Аудиоэкскурсия по платформе Platform V: 6 локаций с иллюстрациями и звуком.</p>
-  
-  <div class="embed" style="padding-top: 0; height: 600px; background: transparent;">
-    <iframe 
-      src="https://www.google.com/maps/d/embed?mid=190EohlwwzMjBrYG8YdKpzlcBnlddx4A" 
-      width="100%" 
-      height="600" 
-      frameborder="0" 
-      style="border:0; position: relative;" 
-      allowfullscreen>
-    </iframe>
-  </div>
-</section>
+      <h2>Лента времени</h2>
+      <p>История развития Platform V и ключевые события.</p>
+      
+      <div class="embed" style="height: 750px;">
+        <iframe 
+          src="https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?source=v2%3A2PACX-1vTIKWNazB1MR7jZBry1p28hiSPmEkV4BMdkij7BKmLrT78CWKWn2m7H-yXgvwoDNw&font=Default&lang=ru&initial_zoom=2&width=100%25&height=750" 
+          height="750" 
+          allowfullscreen>
+        </iframe>
+      </div>
+    </section>
+
+    <section id="audioguide">
+      <h2>Аудиогид</h2>
+      <p>Аудиоэкскурсия по платформе Platform V: 6 локаций с иллюстрациями и звуком.</p>
+      
+      <div class="embed" style="height: 600px;">
+        <iframe 
+          src="https://www.google.com/maps/d/embed?mid=190EohlwwzMjBrYG8YdKpzlcBnlddx4A" 
+          height="600" 
+          allowfullscreen>
+        </iframe>
+      </div>
+    </section>
+
+    <!-- БЛОК ВИДЕО, КОТОРЫЙ БЫЛ ПОТЕРЯН -->
+    <section id="video">
+      <h2>Видеокурс</h2>
+      <p>Видеогайд по установке операционной системы SberLinux OS Server из состава Platform V.</p>
+      
+      <div class="embed" style="height: 400px;"> 
+        <iframe 
+          src="https://vk.ru/video_ext.php?oid=-243632047&id=456239018&autoplay=1" 
+          height="400" 
+          allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" 
+          frameborder="0" 
+          allowfullscreen>
+        </iframe>
+      </div>
+    </section>
 
     <section id="blog">
       <h2>Блог</h2>
       <p>Ход выполнения квеста: распределение ролей, задания и результаты.</p>
-      <!-- ЗАМЕНИТЕ ССЫЛКУ НА ВАШУ ГРУППУ ВК -->
       <a href="https://vk.ru/platformv_ib" class="btn" target="_blank">Перейти в группу ВКонтакте</a>
     </section>
 
